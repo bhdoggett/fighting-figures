@@ -27,4 +27,19 @@ describe('codes', () => {
   it('codes are stored scrambled, not as plain text', () => {
     expect(Object.keys(CODES)).not.toContain('robrob');
   });
+
+  it('thankyou gives the whole Thanksgiving outfit', () => {
+    const r = redeemCode(newProfile(), 'thankyou');
+    if (!r.ok) throw new Error('expected ok');
+    expect(r.profile.owned.cosmetics).toEqual(expect.arrayContaining(['hat-pilgrim', 'cape-turkey']));
+    expect(r.profile.owned.weapons).toContain('event-cornsword');
+    expect(r.profile.owned.armor).toContain('armor-harvest');
+  });
+
+  it('northpole gives the whole Christmas outfit', () => {
+    const r = redeemCode(newProfile(), 'North Pole');
+    if (!r.ok) throw new Error('expected ok');
+    expect(r.profile.owned.cosmetics).toEqual(expect.arrayContaining(['skin-gingerbread', 'hat-reindeer']));
+    expect(r.profile.owned.weapons).toContain('event-candycane');
+  });
 });

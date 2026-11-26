@@ -19,6 +19,19 @@ export interface Bundle {
 export const CODES: Record<string, Bundle> = {
   // robrob
   '5793097d': { name: 'Robstruction', personalities: ['robstruction'] },
+  // thankyou — for anyone who missed the Thanksgiving gift
+  '001fc944': {
+    name: 'the Thanksgiving outfit',
+    cosmetics: ['hat-pilgrim', 'cape-turkey'],
+    weapons: ['event-cornsword'],
+    armor: ['armor-harvest'],
+  },
+  // northpole — for anyone who missed the Christmas gift
+  '2aa5a090': {
+    name: 'the Christmas outfit',
+    cosmetics: ['skin-gingerbread', 'hat-reindeer'],
+    weapons: ['event-candycane'],
+  },
 };
 
 function normalize(code: string): string {

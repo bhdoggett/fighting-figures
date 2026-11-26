@@ -34,7 +34,7 @@ export function ShopScreen({ profile, onChange, onBack }: Props) {
     if (r.ok) {
       onChange(r.profile);
       setCode('');
-      const who = r.bundle.personalities?.length ? ' Ready to fight on the main screen!' : '';
+      const who = r.bundle.personalities?.length ? ' Ready to fight on the main screen!' : ' Find it in the pickers on the main screen.';
       setCodeMsg({ text: `Unlocked: ${r.bundle.name}!${who}`, good: true });
     } else {
       setCodeMsg({ text: r.reason === 'used' ? 'You already used that code!' : "Hmm, that code doesn't work. Check the spelling!", good: false });
