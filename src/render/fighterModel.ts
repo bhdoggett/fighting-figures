@@ -305,11 +305,47 @@ function buildHarvestArmor(g: THREE.Group): THREE.Group {
   return g;
 }
 
+/** Gingerbread chest plate with icing zigzags, gumdrop buttons, and peppermint shoulder pads. */
+function buildGingerbreadArmor(g: THREE.Group): THREE.Group {
+  const cookie = mat(0xb5651d);
+  const icing = mat(0xfffaf0);
+  const chest = box(0.58, 0.58, 0.36, cookie);
+  chest.position.y = 1.18;
+  g.add(chest);
+  // Icing zigzags along the top and bottom of the chest plate, front and back.
+  for (const y of [1.42, 0.94]) {
+    for (let i = 0; i < 5; i++) {
+      for (const z of [0.185, -0.185]) {
+        const zig = box(0.13, 0.04, 0.02, icing);
+        zig.position.set(-0.24 + i * 0.12, y, z);
+        zig.rotation.z = i % 2 ? 0.5 : -0.5;
+        g.add(zig);
+      }
+    }
+  }
+  // Gumdrop buttons down the front.
+  [0xe63946, 0x2ec27e, 0xe63946].forEach((c, i) => {
+    const gum = box(0.1, 0.1, 0.04, mat(c));
+    gum.position.set(0, 1.3 - i * 0.13, 0.2);
+    g.add(gum);
+  });
+  // Peppermint shoulder pads: red and white stripes.
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 4; i++) {
+      const stripe = box(0.08, 0.14, 0.32, mat(i % 2 ? 0xfffaf0 : 0xe63946));
+      stripe.position.set(side * (0.25 + i * 0.07), 1.5, 0);
+      g.add(stripe);
+    }
+  }
+  return g;
+}
+
 function buildArmor(armorId: string | undefined): THREE.Group | null {
   const a = getArmor(armorId);
   if (!a) return null;
   const g = new THREE.Group();
   if (a.id === 'armor-harvest') return buildHarvestArmor(g);
+  if (a.id === 'armor-gingerbread') return buildGingerbreadArmor(g);
   const m = new THREE.MeshLambertMaterial({ color: a.color });
   const chest = box(0.56, 0.6, 0.34, m);
   chest.position.y = 1.18;
@@ -329,6 +365,30 @@ function buildArmor(armorId: string | undefined): THREE.Group | null {
     }
   }
   return g;
+}
+
+/** Branching reindeer antlers on both sides of the head; `spread` pushes them outward. */
+function addAntlers(g: THREE.Group, spread: number) {
+  const antler = mat(0x8a5a2b);
+  for (const side of [-1, 1]) {
+    const main = box(0.07, 0.42, 0.07, antler);
+    main.position.set(side * (0.18 + spread), 0.18, 0);
+    main.rotation.z = side * -0.3;
+    g.add(main);
+    const branch1 = box(0.22, 0.06, 0.06, antler);
+    branch1.position.set(side * (0.3 + spread), 0.26, 0);
+    g.add(branch1);
+    const branch2 = box(0.06, 0.18, 0.06, antler);
+    branch2.position.set(side * (0.38 + spread), 0.34, 0);
+    g.add(branch2);
+  }
+}
+
+/** Rudolph's glowing red nose, on the front of the face (hat sits 0.3 above head center). */
+function addRedNose(g: THREE.Group) {
+  const nose = box(0.12, 0.12, 0.08, new THREE.MeshLambertMaterial({ color: 0xff2a2a, emissive: 0xff0000, emissiveIntensity: 0.8 }));
+  nose.position.set(0, -0.42, 0.28);
+  g.add(nose);
 }
 
 function buildHat(hatId: string | undefined): THREE.Group | null {
@@ -400,22 +460,30 @@ function buildHat(hatId: string | undefined): THREE.Group | null {
     }
     case 'reindeer': {
       // Rudolph: branching antlers and a glowing red nose.
-      const antler = mat(0x8a5a2b);
-      for (const side of [-1, 1]) {
-        const main = box(0.07, 0.42, 0.07, antler);
-        main.position.set(side * 0.18, 0.18, 0);
-        main.rotation.z = side * -0.3;
-        g.add(main);
-        const branch1 = box(0.22, 0.06, 0.06, antler);
-        branch1.position.set(side * 0.3, 0.26, 0);
-        g.add(branch1);
-        const branch2 = box(0.06, 0.18, 0.06, antler);
-        branch2.position.set(side * 0.38, 0.34, 0);
-        g.add(branch2);
+      addAntlers(g, 0);
+      addRedNose(g);
+      break;
+    }
+    case 'santa': {
+      // Santa hat with reindeer antlers poking out the sides, and a red nose.
+      const fur = mat(0xfffaf0);
+      g.add(box(0.6, 0.12, 0.6, fur));
+      const steps: [number, number, number, number][] = [
+        [0.5, 0.18, 0.14, 0],
+        [0.38, 0.16, 0.3, -0.03],
+        [0.26, 0.14, 0.44, -0.08],
+        [0.16, 0.12, 0.54, -0.16],
+      ];
+      for (const [w, h, y, z] of steps) {
+        const s = box(w, h, w, m);
+        s.position.set(0, y, z);
+        g.add(s);
       }
-      const nose = box(0.12, 0.12, 0.08, new THREE.MeshLambertMaterial({ color: 0xff2a2a, emissive: 0xff0000, emissiveIntensity: 0.8 }));
-      nose.position.set(0, -0.42, 0.28);
-      g.add(nose);
+      const pompom = box(0.14, 0.14, 0.14, fur);
+      pompom.position.set(0, 0.6, -0.26);
+      g.add(pompom);
+      addAntlers(g, 0.08);
+      addRedNose(g);
       break;
     }
     case 'bunny': {
@@ -600,6 +668,22 @@ export class FighterModel {
       this.cape.castShadow = true;
       this.cape.position.set(0, 1.48, -0.17);
       this.body.add(this.cape);
+      if (capeInfo.style === 'christmas') {
+        // Green stripes down the edges and white fur along the bottom. Children of the
+        // cape so they swing with it; slightly bigger than the cape so no faces line up.
+        for (const side of [-1, 1]) {
+          const stripe = box(0.11, 0.88, 0.06, mat(0x1b8a3a));
+          stripe.position.set(side * 0.2, -0.46, 0);
+          this.cape.add(stripe);
+        }
+        const trim = box(0.54, 0.12, 0.07, mat(0xfffaf0));
+        trim.position.y = -0.96;
+        this.cape.add(trim);
+        const star = box(0.12, 0.12, 0.08, mat(0xffc93c));
+        star.position.y = -0.3;
+        star.rotation.z = Math.PI / 4;
+        this.cape.add(star);
+      }
     }
 
     const weapon = buildWeapon(weaponId);

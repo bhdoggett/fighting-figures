@@ -64,9 +64,9 @@ export interface Cosmetic {
   name: string;
   color: number;
   /** hats only: which shape to build */
-  shape?: 'cap' | 'crown' | 'pirate' | 'tophat' | 'helmet' | 'bunny' | 'pilgrim' | 'reindeer';
+  shape?: 'cap' | 'crown' | 'pirate' | 'tophat' | 'helmet' | 'bunny' | 'pilgrim' | 'reindeer' | 'santa';
   /** Capes only: special look. */
-  style?: 'turkey' | 'gingerbread';
+  style?: 'turkey' | 'gingerbread' | 'christmas';
   /** Holiday item: never a level-up prize. */
   event?: boolean;
 }

@@ -110,6 +110,24 @@ function drawArmor(px: Px, id: string) {
     px(11, 13, 2, 2, '#ff8c42');
     return;
   }
+  if (a.id === 'armor-gingerbread') {
+    px(3, 4, 10, 9, '#b5651d');
+    for (let x = 3; x < 13; x += 2) {
+      px(x, 4, 1, 1, '#fffaf0');
+      px(x + 1, 5, 1, 1, '#fffaf0');
+      px(x, 12, 1, 1, '#fffaf0');
+      px(x + 1, 11, 1, 1, '#fffaf0');
+    }
+    px(7, 6, 2, 1, '#e63946');
+    px(7, 8, 2, 1, '#2ec27e');
+    px(0, 3, 1, 2, '#e63946');
+    px(1, 3, 1, 2, '#fffaf0');
+    px(2, 3, 1, 2, '#e63946');
+    px(13, 3, 1, 2, '#e63946');
+    px(14, 3, 1, 2, '#fffaf0');
+    px(15, 3, 1, 2, '#e63946');
+    return;
+  }
   const c = hex(a.color);
   px(3, 3, 10, 11, c);
   px(1, 3, 3, 4, c);
@@ -174,6 +192,16 @@ function drawPrize(g: CanvasRenderingContext2D, prize: Prize) {
     px(6, 10, 4, 4, '#8a5a2b');
     return;
   }
+  if (c.style === 'christmas') {
+    px(5, 2, 6, 2, INK);
+    px(4, 4, 8, 10, color);
+    px(3, 10, 10, 4, color);
+    px(4, 4, 1, 7, '#1b8a3a');
+    px(11, 4, 1, 7, '#1b8a3a');
+    px(7, 6, 2, 2, '#ffc93c');
+    px(3, 13, 10, 2, '#fffaf0');
+    return;
+  }
   if (c.slot === 'cape') {
     px(5, 2, 6, 2, INK);
     px(4, 4, 8, 10, color);
@@ -213,6 +241,18 @@ function drawPrize(g: CanvasRenderingContext2D, prize: Prize) {
       px(1, 3, 3, 1, '#8a5a2b');
       px(12, 1, 1, 8, '#8a5a2b');
       px(12, 3, 3, 1, '#8a5a2b');
+      px(7, 12, 2, 2, '#ff2a2a');
+      break;
+    case 'santa':
+      px(2, 0, 1, 7, '#8a5a2b');
+      px(0, 2, 2, 1, '#8a5a2b');
+      px(13, 0, 1, 7, '#8a5a2b');
+      px(14, 2, 2, 1, '#8a5a2b');
+      px(5, 5, 6, 3, color);
+      px(6, 3, 4, 2, color);
+      px(8, 1, 3, 2, color);
+      px(11, 1, 2, 2, '#fffaf0');
+      px(3, 7, 10, 2, '#fffaf0');
       px(7, 12, 2, 2, '#ff2a2a');
       break;
     case 'pilgrim':

@@ -23,7 +23,14 @@ export function isThanksgivingWindow(now: Date): boolean {
   return Math.abs(diff) <= WINDOW_DAYS;
 }
 
-export const CHRISTMAS_ITEMS = ['skin-gingerbread', 'hat-reindeer', 'event-candycane'];
+export const CHRISTMAS_ITEMS = [
+  'skin-gingerbread',
+  'hat-reindeer',
+  'event-candycane',
+  'armor-gingerbread',
+  'cape-christmas',
+  'hat-santa',
+];
 
 /** True in December, starting the day after the Thanksgiving gift window ends. */
 export function isChristmasMonth(now: Date): boolean {

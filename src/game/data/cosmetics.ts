@@ -23,6 +23,8 @@ export const COSMETICS: Cosmetic[] = [
   { id: 'hat-pilgrim', slot: 'hat', name: 'Pilgrim Hat', color: 0x1d1b2f, shape: 'pilgrim', event: true },
   { id: 'skin-gingerbread', slot: 'skin', name: 'Gingerbread', color: 0xb5651d, style: 'gingerbread', event: true },
   { id: 'hat-reindeer', slot: 'hat', name: 'Rudolph Antlers & Nose', color: 0x8a5a2b, shape: 'reindeer', event: true },
+  { id: 'hat-santa', slot: 'hat', name: 'Santa Reindeer Hat', color: 0xd62828, shape: 'santa', event: true },
+  { id: 'cape-christmas', slot: 'cape', name: 'Christmas Cape', color: 0xd62828, style: 'christmas', event: true },
   { id: 'cape-turkey', slot: 'cape', name: 'Turkey Cape', color: 0x8a5a2b, style: 'turkey', event: true },
 ];
 

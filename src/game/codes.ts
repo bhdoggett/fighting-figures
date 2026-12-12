@@ -29,8 +29,16 @@ export const CODES: Record<string, Bundle> = {
   // northpole — for anyone who missed the Christmas gift
   '2aa5a090': {
     name: 'the Christmas outfit',
-    cosmetics: ['skin-gingerbread', 'hat-reindeer'],
+    cosmetics: ['skin-gingerbread', 'hat-reindeer', 'cape-christmas', 'hat-santa'],
     weapons: ['event-candycane'],
+    armor: ['armor-gingerbread'],
+  },
+  // hohoho — the full Christmas outfit, any time of year
+  '0e0e8a62': {
+    name: 'the Christmas outfit',
+    cosmetics: ['skin-gingerbread', 'hat-reindeer', 'cape-christmas', 'hat-santa'],
+    weapons: ['event-candycane'],
+    armor: ['armor-gingerbread'],
   },
 };
 

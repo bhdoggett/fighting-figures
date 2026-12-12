@@ -86,6 +86,27 @@ describe('christmas', () => {
   });
 });
 
+describe('christmas outfit additions', () => {
+  it('has gingerbread armor, a christmas cape, and a santa reindeer hat', () => {
+    expect(CHRISTMAS_ITEMS).toEqual(expect.arrayContaining(['armor-gingerbread', 'cape-christmas', 'hat-santa']));
+    const a = getArmor('armor-gingerbread');
+    expect(a?.name).toBe('Gingerbread Armor');
+    expect(a?.hp).toBe(10);
+    expect(a?.slow).toBe(0.03);
+    expect(getCosmetic('cape-christmas')?.name).toBe('Christmas Cape');
+    expect(getCosmetic('hat-santa')?.name).toBe('Santa Reindeer Hat');
+    expect(SHOP_ITEMS.map((i) => i.id)).not.toContain('armor-gingerbread');
+  });
+
+  it('players who already got the Christmas gift still get the new pieces', () => {
+    const p = newProfile();
+    p.owned.cosmetics.push('skin-gingerbread', 'hat-reindeer');
+    p.owned.weapons.push('event-candycane');
+    const { granted } = grantSeasonal(p, d('2026-12-12'));
+    expect(granted.map((g) => g.id).sort()).toEqual(['armor-gingerbread', 'cape-christmas', 'hat-santa']);
+  });
+});
+
 describe('harvest armor', () => {
   it('is a Thanksgiving gift like the Leather Vest, never in the shop', () => {
     expect(THANKSGIVING_ITEMS).toContain('armor-harvest');

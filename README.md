@@ -68,7 +68,7 @@ The **Shop** has a "Have a secret code?" box. Codes unlock characters or bundles
 
 ## Holiday gifts
 
-Open the game from 5 days before to 5 days after US Thanksgiving (the fourth Thursday of November) to get the **Pilgrim Hat**, **Turkey Cape**, **Cornstalk Sword**, and **Harvest Armor** (+10 health, 3% slower) for keeps. **December** (starting the day after the Thanksgiving gift ends) gives the **Gingerbread** outfit, **Rudolph Antlers & Nose**, and the **Candy Cane Sword**. Holiday items are never level-up prizes or shop items. Missed one? The codes **thankyou** and **northpole** (in the Shop) give the Thanksgiving and Christmas outfits anytime. While developing, add `?today=2026-11-26` to the address to test any date.
+Open the game from 5 days before to 5 days after US Thanksgiving (the fourth Thursday of November) to get the **Pilgrim Hat**, **Turkey Cape**, **Cornstalk Sword**, and **Harvest Armor** (+10 health, 3% slower) for keeps. **December** (starting the day after the Thanksgiving gift ends) gives the **Gingerbread** outfit, **Gingerbread Armor** (+10 health, 3% slower), **Christmas Cape**, **Santa Reindeer Hat** (with a red nose), **Rudolph Antlers & Nose**, and the **Candy Cane Sword**. Holiday items are never level-up prizes or shop items. Missed one? The codes **thankyou** and **hohoho** (in the Shop) give the Thanksgiving and Christmas outfits anytime (**northpole** still works too). While developing, add `?today=2026-11-26` to the address to test any date.
 
 ## Saving
 

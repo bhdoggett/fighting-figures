@@ -10,6 +10,7 @@ export const ARMOR: Armor[] = [
 /** Holiday armor: given away during events, never sold. */
 export const EVENT_ARMOR: Armor[] = [
   { id: 'armor-harvest', name: 'Harvest Armor', price: 0, hp: 10, slow: 0.03, color: 0xff8c42 },
+  { id: 'armor-gingerbread', name: 'Gingerbread Armor', price: 0, hp: 10, slow: 0.03, color: 0xb5651d },
 ];
 
 /** Every armor a player can own (shop + holiday), in display order. */
